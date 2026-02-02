@@ -1,0 +1,27 @@
+import Database from 'better-sqlite3';
+import type { Department, ShiftType, Employee, ScheduleEntry, WeekScheduleRow, AbsenceType } from '../shared/types';
+export declare function initDatabase(): void;
+export declare function getDepartments(): Department[];
+export declare function createDepartment(name: string, color: string): Department;
+export declare function updateDepartment(id: number, name: string, color: string): Department;
+export declare function deleteDepartment(id: number): void;
+export declare function getShiftTypes(departmentId: number): ShiftType[];
+export declare function createShiftType(departmentId: number, name: string, startTime: string, endTime: string, color: string): ShiftType;
+export declare function updateShiftType(id: number, name: string, startTime: string, endTime: string, color: string): ShiftType;
+export declare function deleteShiftType(id: number): void;
+export declare function getEmployees(departmentId: number): Employee[];
+export declare function createEmployee(departmentId: number, firstName: string, lastName: string, role: string | null, adUsername: string | null): Employee;
+export declare function updateEmployee(id: number, firstName: string, lastName: string, role: string | null, adUsername: string | null, active: number): Employee;
+export declare function deleteEmployee(id: number): void;
+export declare function getScheduleEntries(employeeId: number, startDate: string, endDate: string): ScheduleEntry[];
+export declare function createScheduleEntry(employeeId: number, date: string, shiftTypeId: number | null, customStart: string | null, customEnd: string | null, absenceType: AbsenceType, note: string | null): ScheduleEntry;
+export declare function updateScheduleEntry(id: number, shiftTypeId: number | null, customStart: string | null, customEnd: string | null, absenceType: AbsenceType, note: string | null): ScheduleEntry;
+export declare function deleteScheduleEntry(id: number): void;
+export declare function getWeekSchedule(departmentId: number, startDate: string, endDate: string): WeekScheduleRow[];
+export declare function getDatabase(): Database.Database;
+export declare function debugEmployeesPerShift(departmentId: number, date: string): unknown[];
+export declare function seedDemoData(): {
+    departments: number;
+    employees: number;
+    entries: number;
+};
